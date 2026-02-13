@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will you be my wife? 💍</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: default;
+            user-select: none;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #fce6f0 0%, #ffe9e9 100%);
+            font-family: 'Georgia', 'Times New Roman', serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow-x: hidden;
+            padding: 1rem;
+        }
+
+        /* wedding theme pattern */
+        .pattern-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.1"><path d="M20,20 Q30,10 40,20 Q50,30 60,20 Q70,10 80,20" stroke="%23d4a5b5" fill="none" stroke-width="1"/><circle cx="30" cy="40" r="3" fill="%23c48b9f"/><circle cx="70" cy="40" r="3" fill="%23c48b9f"/><path d="M20,70 Q35,60 50,70 Q65,80 80,70" stroke="%23b88a9e" fill="none" stroke-width="1.2"/></svg>');
+            background-repeat: repeat;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* floating balloons */
+        .balloon {
+            position: fixed;
+            bottom: -15vh;
+            width: 60px;
+            height: 80px;
+            background: radial-gradient(circle at 30% 30%, #fff8, #f7b2c1);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            box-shadow: inset -5px -10px 10px rgba(0,0,0,0.1);
+            border: 1px solid #ffd9e5;
+            z-index: 2;
+            animation: floatBalloon 12s linear infinite;
+        }
+
+        .balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 45px;
+            background: linear-gradient(45deg, #aaa 30%, #ccc 80%);
+            border-left: 1px solid #998;
+        }
+
+        .balloon:nth-child(1) { left: 5%; width: 55px; height: 75px; background: #fcc6d9; animation-duration: 18s; animation-delay: -2s; }
+        .balloon:nth-child(2) { left: 20%; width: 70px; height: 95px; background: #fde2c4; animation-duration: 20s; animation-delay: -5s; }
+        .balloon:nth-child(3) { left: 40%; width: 50px; height: 70px; background: #d6e9ff; animation-duration: 16s; animation-delay: -1s; }
+        .balloon:nth-child(4) { left: 60%; width: 80px; height: 105px; background: #fed0bb; animation-duration: 22s; animation-delay: -10s; }
+        .balloon:nth-child(5) { left: 75%; width: 65px; height: 85px; background: #e0c5f0; animation-duration: 19s; animation-delay: -7s; }
+        .balloon:nth-child(6) { left: 90%; width: 55px; height: 75px; background: #c9e4c5; animation-duration: 21s; animation-delay: -3s; }
+
+        @keyframes floatBalloon {
+            0% { bottom: -15vh; transform: rotate(0deg); }
+            100% { bottom: 115vh; transform: rotate(6deg); }
+        }
+
+        /* main card */
+        .proposal-card {
+            position: relative;
+            z-index: 20;
+            background: rgba(255, 250, 245, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 50px 20px 50px 20px;
+            box-shadow: 0 30px 50px rgba(180, 100, 120, 0.3), 0 0 0 3px #fff9f0, 0 0 0 8px #fcd7de;
+            max-width: 700px;
+            width: 100%;
+            padding: 3rem 2.5rem;
+            text-align: center;
+            border: 2px dashed #feb6c9;
+            transition: 0.3s;
+        }
+
+        /* decorative rings */
+        .ring-decoration {
+            display: flex;
+            justify-content: center;
+            gap: 0.8rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .ring {
+            font-size: 3rem;
+            filter: drop-shadow(0 8px 6px #ffb6c180);
+            animation: sparkle 2.5s infinite alternate;
+        }
+
+        .ring.left {
+            transform: rotate(-15deg);
+        }
+        .ring.right {
+            transform: rotate(15deg);
+        }
+
+        @keyframes sparkle {
+            0% { text-shadow: 0 0 2px gold, 0 0 5px #ffd0dd; }
+            100% { text-shadow: 0 0 15px #f9acbc, 0 0 25px #ffe0f0; }
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 400;
+            font-family: 'Brush Script MT', cursive, 'Georgia';
+            color: #613a47;
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+            text-shadow: 3px 3px 0 #ffe2ec;
+        }
+
+        .sub-question {
+            font-size: 1.9rem;
+            margin-bottom: 2rem;
+            color: #8b5e6b;
+            background: #fff4f7cc;
+            display: inline-block;
+            padding: 0.3rem 2rem;
+            border-radius: 50px;
+            font-style: italic;
+            border: 1px solid #ffb8cf;
+            box-shadow: 0 6px 0 #eba2b7;
+        }
+
+        .button-pair {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 3rem;
+            margin: 2.5rem 0 1.5rem;
+            position: relative;
+            min-height: 100px;
+        }
+
+        .yes-btn, .no-btn {
+            font-size: 2rem;
+            padding: 1rem 2.8rem;
+            border: none;
+            background: white;
+            border-radius: 60px 20px 60px 20px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            box-shadow: 0 10px 0 #b38493, 0 6px 20px rgba(0,0,0,0.2);
+            transition: all 0.1s ease;
+            font-family: 'Trebuchet MS', 'Georgia', sans-serif;
+            cursor: pointer;
+            border: 2px solid #ffeef2;
+            transform: rotate(-0.5deg);
+            z-index: 30;
+        }
+
+        .yes-btn {
+            background: #ffccd9;
+            color: #4a2f38;
+            box-shadow: 0 10px 0 #b35f7a, 0 6px 20px #cf8ca0;
+        }
+
+        .no-btn {
+            background: #f2e3e9;
+            color: #59464e;
+            box-shadow: 0 10px 0 #a88b95, 0 6px 20px #d7b6c2;
+            transition: top 0.2s, left 0.2s, right 0.2s, bottom 0.2s, transform 0.1s;
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.05) rotate(-0.5deg);
+            background: #ffdae6;
+            box-shadow: 0 8px 0 #b35f7a, 0 8px 25px #e6a6bb;
+        }
+
+        .yes-btn:active {
+            transform: translateY(6px) rotate(-0.5deg);
+            box-shadow: 0 4px 0 #b35f7a;
+        }
+
+        /* hidden message when yes is clicked */
+        .accept-message {
+            margin-top: 2rem;
+            font-size: 2rem;
+            font-weight: bold;
+            color: #c13b5b;
+            background: #fff9f0dd;
+            padding: 1.5rem;
+            border-radius: 80px 20px 80px 20px;
+            border: 4px double #f687a4;
+            backdrop-filter: blur(4px);
+            transition: 0.5s;
+            text-shadow: 0 2px 5px white;
+            display: none;
+        }
+
+        .accept-message.show {
+            display: block;
+            animation: pop 0.4s;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0.1); opacity: 0; }
+            80% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* couple silhouette */
+        .couple-icon {
+            font-size: 4rem;
+            line-height: 1;
+            margin-top: 1rem;
+            filter: drop-shadow(2px 8px 6px #dba1b1);
+            letter-spacing: 10px;
+        }
+
+        .footnote {
+            margin-top: 1.8rem;
+            color: #b47b89;
+            font-size: 1.2rem;
+            background: #ffffffb0;
+            padding: 0.2rem 1rem;
+            border-radius: 50px;
+            display: inline-block;
+        }
+
+        /* ensure no button is always reachable but moves */
+        .moving-btn {
+            position: relative; 
+            display: inline-block; 
+            transition: transform 0.2s; 
+        }
+    </style>
+</head>
+<body>
+    <!-- floating balloons background -->
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    
+    <div class="pattern-overlay"></div>
+
+    <!-- main proposal card -->
+    <div class="proposal-card" id="proposalCard">
+        <div class="ring-decoration">
+            <span class="ring left">💍</span>
+            <span class="ring right">💍</span>
+        </div>
+
+        <h1>My Dearest Love,</h1>
+        <div class="sub-question">will you be my wife?</div>
+
+        <!-- button container with moving 'no' -->
+        <div class="button-pair" id="btnContainer">
+            <!-- YES button - stays still, but we wrap to keep consistent -->
+            <button class="yes-btn" id="yesBtn">💞 YES 💞</button>
+
+            <!-- NO button - wrapper for easier moving (or we can move the button itself) -->
+            <div style="display: inline-block; position: relative; z-index: 50;" id="noWrapper">
+                <button class="no-btn" id="noBtn">🚫 NO 🚫</button>
+            </div>
+        </div>
+
+        <!-- hidden acceptance message -->
+        <div id="acceptedMessage" class="accept-message">
+            💖 Hooray! <br> Can't wait to marry you! 💖
+        </div>
+
+        <div class="couple-icon">
+            👰‍♀️      🤵‍♂️
+        </div>
+        <div class="footnote">
+            ✨ with all my heart &hearts; forever yours ✨
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // get elements
+            const noButton = document.getElementById('noBtn');
+            const noWrapper = document.getElementById('noWrapper');
+            const yesButton = document.getElementById('yesBtn');
+            const acceptDiv = document.getElementById('acceptedMessage');
+            const container = document.getElementById('btnContainer');
+
+            // variable to track if we already said yes (disable further moves)
+            let proposalAccepted = false;
+
+            // helper to get random coordinates inside container but keep button fully visible
+            function getRandomPosition() {
+                if (!container || !noWrapper) return { x: 0, y: 0 };
+
+                // get container bounding rect, and button dimensions
+                const containerRect = container.getBoundingClientRect();
+                const btnRect = noWrapper.getBoundingClientRect();
+
+                // container dimensions relative to viewport, but we need relative to container offset
+                // we will use absolute positioning inside container? easier: set wrapper to position absolute?
+                // for simplicity we change style.left/top relative to container.
+                // but wrapper is currently inline-block. we need to set container position to relative and wrapper to absolute.
+                // let's do that in JS before first move: set container position: relative, wrapper position: absolute.
+                // First call will set up.
+                if (getComputedStyle(container).position !== 'relative') {
+                    container.style.position = 'relative';
+                }
+                // make wrapper absolute so we can move freely inside container
+                noWrapper.style.position = 'absolute';
+                noWrapper.style.display = 'inline-block'; // keeps it inline
+
+                // calculate max left/top so that button stays inside container boundaries
+                const btnWidth = btnRect.width || noButton.offsetWidth;
+                const btnHeight = btnRect.height || noButton.offsetHeight;
+
+                // container width / height
+                const contWidth = containerRect.width;
+                const contHeight = containerRect.height;
+
+                // avoid overflow: left from 0 to contWidth - btnWidth
+                // top from 0 to contHeight - btnHeight
+                const maxLeft = Math.max(0, contWidth - btnWidth);
+                const maxTop = Math.max(0, contHeight - btnHeight);
+
+                // generate random left/top within bounds
+                let left = Math.random() * maxLeft;
+                let top = Math.random() * maxTop;
+
+                // clamp (just in case floating point)
+                left = Math.min(maxLeft, Math.max(0, left));
+                top = Math.min(maxTop, Math.max(0, top));
+
+                return { left, top };
+            }
+
+            // function to move the NO button away playfully
+            function moveNoButton() {
+                if (proposalAccepted) return; // stop moving if YES clicked
+
+                if (!noWrapper || !container) return;
+
+                // make sure container is relative and wrapper absolute
+                if (getComputedStyle(container).position !== 'relative') {
+                    container.style.position = 'relative';
+                }
+                noWrapper.style.position = 'absolute';
+                noWrapper.style.left = 'auto';  // reset inline if any
+                noWrapper.style.top = 'auto';
+                noWrapper.style.right = 'auto';
+                noWrapper.style.bottom = 'auto';
+
+                // get random position
+                const { left, top } = getRandomPosition();
+
+                // apply with some smooth transition
+                noWrapper.style.transition = 'left 0.25s ease, top 0.25s ease';
+                noWrapper.style.left = left + 'px';
+                noWrapper.style.top = top + 'px';
+            }
+
+            // handle mouseenter on no button or wrapper (move away)
+            function handleMoveAway(e) {
+                if (proposalAccepted) return; // accepted? stay still.
+                moveNoButton();
+            }
+
+            // also move when someone tries to click no (make it even harder)
+            function handleNoClick(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                if (proposalAccepted) return;
+
+                // aggressive move
+                moveNoButton();
+
+                // optional tiny alert (but might be annoying) – just playful move again
+                return false;
+            }
+
+            // if someone tries to click on container or anywhere near, move button as well (playful)
+            function onMouseMoveNear(e) {
+                if (proposalAccepted) return;
+
+                // optional: move only if mouse gets very close to no button. we can detect distance.
+                if (!noWrapper) return;
+
+                const btnRect = noWrapper.getBoundingClientRect();
+                const buffer = 120; // pixels radius to trigger move
+
+                // center of button
+                const btnCenterX = btnRect.left + btnRect.width / 2;
+                const btnCenterY = btnRect.top + btnRect.height / 2;
+
+                const mouseX = e.clientX;
+                const mouseY = e.clientY;
+
+                const dist = Math.hypot(mouseX - btnCenterX, mouseY - btnCenterY);
+                if (dist < buffer) {
+                    moveNoButton();
+                }
+            }
+
+            // success yes click
+            function handleYesClick(e) {
+                if (proposalAccepted) return;
+                proposalAccepted = true;
+
+                // show acceptance message
+                if (acceptDiv) {
+                    acceptDiv.classList.add('show');
+                }
+
+                // hide the no button? but we can keep it but not move.
+                if (noWrapper) {
+                    noWrapper.style.transition = 'opacity 0.5s';
+                    noWrapper.style.opacity = '0.5';
+                    noWrapper.style.pointerEvents = 'none'; // make it non-clickable but still visible
+                }
+                // optional disable moving
+                document.removeEventListener('mousemove', onMouseMoveNear);
+                // also remove listeners from no button
+                if (noButton) {
+                    noButton.removeEventListener('mouseenter', handleMoveAway);
+                    noButton.removeEventListener('click', handleNoClick);
+                }
+                // change yes style maybe
+                yesButton.style.transform = 'scale(1.1)';
+                yesButton.style.background = '#fbb0c0';
+            }
+
+            // initialize moving button when page loads and on interaction
+            window.addEventListener('load', function() {
+                // set initial random position but not too extreme
+                if (noWrapper && container) {
+                    // make sure container is relative
+                    container.style.position = 'relative';
+                    noWrapper.style.position = 'absolute';
+                    noWrapper.style.left = 'auto';  
+                    noWrapper.style.top = 'auto';
+                    noWrapper.style.right = 'auto';
+                    noWrapper.style.bottom = 'auto';
+
+                    // set a moderate initial offset (so not overlapping YES ideally)
+                    const initLeft = container.clientWidth - noWrapper.offsetWidth - 20;
+                    const initTop = 10;
+                    if (initLeft > 0) {
+                        noWrapper.style.left = initLeft + 'px';
+                    } else {
+                        noWrapper.style.left = '40px';
+                    }
+                    noWrapper.style.top = initTop + 'px';
+                }
+
+                // attach listeners
+                if (noButton) {
+                    noButton.addEventListener('mouseenter', handleMoveAway);
+                    noButton.addEventListener('click', handleNoClick);
+                }
+                // also when mouse moves near container, move button (extra playfulness)
+                document.addEventListener('mousemove', onMouseMoveNear);
+
+                // yes button action
+                if (yesButton) {
+                    yesButton.addEventListener('click', handleYesClick);
+                }
+
+                // touch devices: move on touch start near no button
+                document.addEventListener('touchstart', function(e) {
+                    if (proposalAccepted) return;
+                    if (!noWrapper) return;
+                    const touch = e.touches[0];
+                    if (!touch) return;
+                    const btnRect = noWrapper.getBoundingClientRect();
+                    const buffer = 160;
+                    const btnCenterX = btnRect.left + btnRect.width/2;
+                    const btnCenterY = btnRect.top + btnRect.height/2;
+                    const dist = Math.hypot(touch.clientX - btnCenterX, touch.clientY - btnCenterY);
+                    if (dist < buffer) {
+                        moveNoButton();
+                    }
+                });
+            });
+
+            // ensure that no button never goes outside if window resizes
+            window.addEventListener('resize', function() {
+                if (proposalAccepted) return;
+                // reposition to valid area if out-of-bounds
+                if (!noWrapper || !container) return;
+                const btnRect = noWrapper.getBoundingClientRect();
+                const containerRect = container.getBoundingClientRect();
+                const contStyle = getComputedStyle(container);
+                if (contStyle.position !== 'relative') return;
+
+                // check if out of visible container area roughly; if so, move to random inside
+                const wrapperLeft = parseFloat(noWrapper.style.left) || 0;
+                const wrapperTop = parseFloat(noWrapper.style.top) || 0;
+                const maxL = container.clientWidth - btnRect.width;
+                const maxT = container.clientHeight - btnRect.height;
+
+                if (wrapperLeft > maxL || wrapperTop > maxT || wrapperLeft < 0 || wrapperTop < 0) {
+                    moveNoButton(); // reposition randomly within
+                }
+            });
+
+        })();
+    </script>
+
+    <!-- small note: "no" is not clickable and moves. also no fallback -->
+</body>
+</html>
